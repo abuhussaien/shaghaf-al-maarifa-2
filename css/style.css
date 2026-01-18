@@ -1,0 +1,325 @@
+:root {
+    --primary: #1a5f4a;
+    --primary-light: #2d8a6e;
+    --primary-dark: #0d4030;
+    --gold: #c9a227;
+    --gold-light: #e6c14a;
+    --bg-cream: #faf8f2;
+    --bg-white: #ffffff;
+    --text-dark: #1a1a1a;
+    --text-muted: #666666;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+    --radius: 16px;
+    --radius-sm: 8px;
+    --transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Tajawal', sans-serif; background: var(--bg-cream); color: var(--text-dark); line-height: 1.8; min-height: 100vh; direction: rtl; }
+
+.islamic-pattern { position: fixed; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.03; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30L30 0zm0 10L10 30l20 20 20-20L30 10z' fill='%231a5f4a' fill-opacity='1'/%3E%3C/svg%3E"); z-index: 0; }
+
+header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow-lg); }
+.header-top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); flex-wrap: wrap; gap: 1rem; }
+
+/* New Centered Header Design */
+.header-center {
+    flex: 1;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+.platform-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, #c9a227 50%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    margin-bottom: 0.3rem;
+    font-family: 'Tajawal', sans-serif;
+    letter-spacing: 2px;
+}
+
+.platform-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.platform-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.info-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.info-item strong {
+    color: #c9a227;
+}
+
+.info-divider {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.progress-box {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    text-align: center;
+    min-width: 100px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.progress-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.25rem;
+}
+
+.progress-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #c9a227;
+}
+
+.progress-detail {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.logo { display: flex; align-items: center; gap: 1rem; }
+.logo-icon { width: 50px; height: 50px; background: var(--gold); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.logo-text h1 { font-size: 1.4rem; font-weight: 700; }
+.logo-text span { font-size: 0.85rem; opacity: 0.9; }
+.progress-display { background: rgba(255, 255, 255, 0.15); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; }
+.progress-display span { color: var(--gold-light); font-weight: 700; }
+
+nav { display: flex; justify-content: center; gap: 0.5rem; padding: 0.75rem 2rem; background: rgba(0, 0, 0, 0.1); flex-wrap: wrap; }
+nav button { background: transparent; border: none; color: white; padding: 0.6rem 1.5rem; border-radius: 25px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 0.95rem; transition: var(--transition); }
+nav button:hover { background: rgba(255, 255, 255, 0.15); }
+nav button.active { background: var(--gold); color: var(--primary-dark); font-weight: 600; }
+
+.container { max-width: 1400px; margin: 0 auto; padding: 2rem; position: relative; z-index: 1; }
+
+.welcome-section { text-align: center; padding: 3rem 2rem; background: white; border-radius: var(--radius); margin-bottom: 2rem; box-shadow: var(--shadow); }
+.welcome-section h2 { font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; font-family: 'Amiri', serif; }
+.welcome-section p { color: var(--text-muted); font-size: 1.1rem; }
+
+.stats-bar { display: flex; justify-content: center; gap: 3rem; margin-top: 2rem; flex-wrap: wrap; }
+.stat-item { text-align: center; }
+.stat-number { font-size: 2.5rem; font-weight: 800; color: var(--primary); }
+.stat-label { color: var(--text-muted); font-size: 0.9rem; }
+
+.subjects-tabs { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center; }
+.subject-tab { background: white; border: 2px solid transparent; padding: 1rem 2rem; border-radius: var(--radius); cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 1.1rem; font-weight: 600; transition: var(--transition); box-shadow: var(--shadow); display: flex; align-items: center; gap: 0.75rem; }
+.subject-tab:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.subject-tab.active { border-color: var(--primary); background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; }
+.subject-tab .icon { font-size: 1.5rem; }
+
+.lessons-section { display: none; }
+.lessons-section.active { display: block; animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+.section-header h3 { font-size: 1.5rem; color: var(--primary); }
+.section-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.unit-badge { background: var(--gold); color: var(--primary-dark); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+
+.lessons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+
+.lesson-card { background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; }
+.lesson-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.lesson-card-header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+.lesson-number { background: var(--gold); color: var(--primary-dark); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.lesson-card-body { padding: 1.5rem; }
+.lesson-card-body h4 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--text-dark); }
+.lesson-card-body p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+.lesson-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid #eee; }
+.lesson-status { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; }
+.status-dot.completed { background: #27ae60; }
+.view-btn { background: var(--primary); color: white; border: none; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; cursor: pointer; font-family: 'Tajawal', sans-serif; transition: var(--transition); }
+.view-btn:hover { background: var(--primary-dark); }
+
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); display: none; justify-content: center; align-items: flex-start; z-index: 2000; padding: 2rem; overflow-y: auto; }
+.modal-overlay.active { display: flex; }
+.modal { background: white; border-radius: var(--radius); max-width: 900px; width: 100%; margin: auto; animation: modalIn 0.3s ease; }
+@keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+.modal-header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; flex-wrap: wrap; gap: 1rem; }
+.modal-header h3 { font-size: 1.4rem; display: flex; align-items: center; gap: 1rem; }
+.modal-actions { display: flex; gap: 0.5rem; align-items: center; }
+.close-modal, .export-btn { background: rgba(255, 255, 255, 0.2); border: none; color: white; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 0.9rem; transition: var(--transition); display: flex; align-items: center; gap: 0.5rem; }
+.close-modal:hover, .export-btn:hover { background: rgba(255, 255, 255, 0.3); }
+.modal-content { padding: 2rem; }
+
+.content-section { margin-bottom: 2rem; }
+.content-section h4 { color: var(--primary); font-size: 1.2rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--gold); display: inline-block; }
+.content-section p, .content-section li { line-height: 2; color: var(--text-dark); }
+.content-section ul { list-style: none; padding-right: 1rem; }
+.content-section ul li { position: relative; padding-right: 1.5rem; margin-bottom: 0.5rem; }
+.content-section ul li::before { content: '◆'; position: absolute; right: 0; color: var(--gold); }
+
+.quran-verse { background: linear-gradient(135deg, #f8f4e8 0%, #fff9e6 100%); padding: 1.5rem; border-radius: var(--radius-sm); margin: 1rem 0; border-right: 4px solid var(--gold); font-family: 'Amiri', serif; font-size: 1.2rem; line-height: 2.2; }
+.verse-source { text-align: left; font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem; font-family: 'Tajawal', sans-serif; }
+.hadith { background: linear-gradient(135deg, #e8f4f0 0%, #f0faf6 100%); padding: 1.5rem; border-radius: var(--radius-sm); margin: 1rem 0; border-right: 4px solid var(--primary); }
+.hadith-text { font-family: 'Amiri', serif; font-size: 1.1rem; line-height: 2; }
+.hadith-source { margin-top: 0.75rem; font-size: 0.9rem; color: var(--text-muted); }
+
+.evaluation-section { background: #f8f9fa; padding: 1.5rem; border-radius: var(--radius-sm); margin-top: 2rem; }
+.evaluation-section h4 { color: var(--primary); margin-bottom: 1rem; border-bottom: none; }
+.evaluation-section ol { padding-right: 1.5rem; }
+.evaluation-section li { margin-bottom: 0.75rem; padding-right: 0.5rem; }
+
+.btn { background: var(--primary); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: var(--radius-sm); font-size: 1rem; cursor: pointer; font-family: 'Tajawal', sans-serif; transition: var(--transition); display: inline-flex; align-items: center; gap: 0.5rem; }
+.btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+.btn-gold { background: var(--gold); color: var(--primary-dark); }
+.btn-gold:hover { background: var(--gold-light); }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: white; }
+
+.mark-complete-section { margin-top: 2rem; text-align: center; padding-top: 1.5rem; border-top: 1px solid #eee; }
+
+.export-all-section { background: white; padding: 2rem; border-radius: var(--radius); margin-top: 2rem; box-shadow: var(--shadow); text-align: center; }
+.export-all-section h3 { color: var(--primary); margin-bottom: 1rem; }
+.export-all-section p { color: var(--text-muted); margin-bottom: 1.5rem; }
+.export-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+footer { background: var(--primary-dark); color: white; text-align: center; padding: 2rem; margin-top: 3rem; }
+footer p { opacity: 0.8; }
+
+.loading-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.7); display: none; justify-content: center; align-items: center; z-index: 3000; flex-direction: column; gap: 1rem; }
+.loading-overlay.active { display: flex; }
+.loading-spinner { width: 50px; height: 50px; border: 4px solid rgba(255, 255, 255, 0.3); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { color: white; font-size: 1.2rem; }
+
+@media (max-width: 768px) {
+    .header-top { flex-direction: column; text-align: center; }
+    .container { padding: 1rem; }
+    .lessons-grid { grid-template-columns: 1fr; }
+    .modal { margin: 1rem; }
+    .modal-content { padding: 1rem; }
+    .modal-header { padding: 1rem; }
+    .subject-tab { padding: 0.75rem 1.5rem; font-size: 1rem; }
+}
+
+/* Games Section Styles */
+.games-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f8f4e8 0%, #fff9e6 100%);
+    border-radius: var(--radius);
+    border: 2px solid var(--gold);
+}
+
+.games-section h4 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.games-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.games-buttons .btn {
+    flex: 1;
+    min-width: 200px;
+    justify-content: center;
+}
+
+@media (max-width: 600px) {
+    .games-buttons {
+        flex-direction: column;
+    }
+    .games-buttons .btn {
+        width: 100%;
+    }
+}
+
+/* Ministry of Education Logo - Right Side */
+.moe-logo-container {
+    background: linear-gradient(135deg, #3a8fb7 0%, #4aa564 100%);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    order: -1; /* Move to right in RTL */
+}
+
+.moe-logo {
+    height: 65px;
+    width: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 992px) {
+    .header-top {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+    .header-center {
+        order: 0;
+    }
+    .moe-logo-container {
+        order: -1;
+    }
+    .progress-box {
+        order: 1;
+    }
+    .platform-title {
+        font-size: 1.8rem;
+    }
+    .platform-info {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    .info-divider {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .moe-logo-container {
+        padding: 8px;
+    }
+    .moe-logo {
+        height: 55px;
+    }
+    .platform-title {
+        font-size: 1.5rem;
+    }
+    .platform-subtitle {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .moe-logo {
+        height: 45px;
+    }
+    .platform-title {
+        font-size: 1.3rem;
+    }
+}

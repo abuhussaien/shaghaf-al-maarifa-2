@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة شغف المعرفة 2 | الدراسات الإسلامية</title>
+    <meta name="description" content="منصة شغف المعرفة 2 - منصة تعليمية تفاعلية لمادة الدراسات الإسلامية للصف السادس الابتدائي">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- html2pdf for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="islamic-pattern"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">جاري إنشاء ملف PDF...</div>
+    </div>
+
+    <header>
+        <div class="header-top">
+            <div class="moe-logo-container">
+                <img src="assets/images/moe-logo.png" alt="وزارة التعليم" class="moe-logo">
+            </div>
+            <div class="header-center">
+                <h1 class="platform-title">منصة شغف المعرفة 2</h1>
+                <div class="platform-subtitle">الدراسات الإسلامية | الصف السادس الابتدائي | الفصل الدراسي الثاني 1447هـ</div>
+                <div class="platform-info">
+                    <span class="info-item">🏫 مدرسة معن بن عدي الابتدائية بجدة</span>
+                    <span class="info-divider">|</span>
+                    <span class="info-item">👨‍🏫 إعداد وتصميم الأستاذ / <strong>محمد حسين جابر القحطاني</strong></span>
+                </div>
+            </div>
+            <div class="progress-box">
+                <div class="progress-label">التقدم الدراسي</div>
+                <div class="progress-value"><span id="progress-percent">0%</span></div>
+                <div class="progress-detail"><span id="completed-count">0</span>/32 درس</div>
+            </div>
+        </div>
+        <nav>
+            <button class="active" data-section="home">🏠 الرئيسية</button>
+            <button data-section="lessons">📚 الدروس</button>
+            <button data-section="export">📥 التصدير</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Welcome Section -->
+        <section class="welcome-section" id="welcome">
+            <h2>بسم الله الرحمن الرحيم</h2>
+            <p>مرحباً بك في منصة شغف المعرفة 2 التفاعلية</p>
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-number">32</div>
+                    <div class="stat-label">درس</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">مواد</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="completed-lessons">0</div>
+                    <div class="stat-label">درس مكتمل</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subject Tabs -->
+        <div class="subjects-tabs">
+            <button class="subject-tab active" data-subject="tawheed">
+                <span class="icon">☪️</span>
+                <span>التوحيد (8)</span>
+            </button>
+            <button class="subject-tab" data-subject="hadith">
+                <span class="icon">📜</span>
+                <span>الحديث والسيرة (13)</span>
+            </button>
+            <button class="subject-tab" data-subject="fiqh">
+                <span class="icon">⚖️</span>
+                <span>الفقه (11)</span>
+            </button>
+        </div>
+
+        <!-- Tawheed Lessons -->
+        <section class="lessons-section active" id="tawheed-section">
+            <div class="section-header">
+                <h3>دروس التوحيد</h3>
+                <div class="section-actions">
+                    <span class="unit-badge">8 دروس</span>
+                    <button class="btn btn-outline" onclick="exportSubject('tawheed')">📥 تصدير المادة</button>
+                </div>
+            </div>
+            <div class="lessons-grid" id="tawheed-lessons"></div>
+        </section>
+
+        <!-- Hadith Lessons -->
+        <section class="lessons-section" id="hadith-section">
+            <div class="section-header">
+                <h3>دروس الحديث والسيرة</h3>
+                <div class="section-actions">
+                    <span class="unit-badge">13 درس</span>
+                    <button class="btn btn-outline" onclick="exportSubject('hadith')">📥 تصدير المادة</button>
+                </div>
+            </div>
+            <div class="lessons-grid" id="hadith-lessons"></div>
+        </section>
+
+        <!-- Fiqh Lessons -->
+        <section class="lessons-section" id="fiqh-section">
+            <div class="section-header">
+                <h3>دروس الفقه</h3>
+                <div class="section-actions">
+                    <span class="unit-badge">11 درس</span>
+                    <button class="btn btn-outline" onclick="exportSubject('fiqh')">📥 تصدير المادة</button>
+                </div>
+            </div>
+            <div class="lessons-grid" id="fiqh-lessons"></div>
+        </section>
+
+        <!-- Export All Section -->
+        <section class="export-all-section">
+            <h3>📥 تصدير الكتاب</h3>
+            <p>يمكنك تصدير المحتوى كاملاً أو حسب المادة إلى ملف PDF</p>
+            <div class="export-buttons">
+                <button class="btn btn-gold" onclick="exportAllLessons()">📚 تصدير الكتاب كاملاً</button>
+                <button class="btn" onclick="exportSubject('tawheed')">☪️ التوحيد</button>
+                <button class="btn" onclick="exportSubject('hadith')">📜 الحديث والسيرة</button>
+                <button class="btn" onclick="exportSubject('fiqh')">⚖️ الفقه</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Lesson Modal -->
+    <div class="modal-overlay" id="lesson-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>
+                    <span class="lesson-number" id="modal-lesson-num">1</span>
+                    <span id="modal-lesson-title">عنوان الدرس</span>
+                </h3>
+                <div class="modal-actions">
+                    <button class="export-btn" onclick="exportCurrentLesson()">📥 تصدير PDF</button>
+                    <button class="close-modal" onclick="closeModal()">✕</button>
+                </div>
+            </div>
+            <div class="modal-content" id="modal-content">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div style="margin-bottom: 10px;">
+            <strong style="font-size: 1.3rem; color: #c9a227;">منصة شغف المعرفة 2</strong>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <strong>🏫 مدرسة معن بن عدي الابتدائية بجدة</strong>
+        </div>
+        <div style="margin-bottom: 10px;">
+            👨‍🏫 إعداد وتصميم الأستاذ / <strong>محمد حسين جابر القحطاني</strong>
+        </div>
+        <p>© 1447هـ | وزارة التعليم - المملكة العربية السعودية</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/lessons.js"></script>
+    <script src="js/quiz-data.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/pdf-export.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
